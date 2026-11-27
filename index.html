@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Independence Autobody LLC: 100% mobile auto body and paint repair in Austin, San Antonio and Central Texas. USMC veteran-owned. Call or text (512) 962-8337.">
+<title>Independence Autobody LLC | Mobile Auto Body Repair, Central Texas</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+:root{--bg:#0F172A;--panel:#18181B;--line:#334155;--text:#F8FAFC;--mute:#94A3B8;--red:#DC2626;--amb:#D97706;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F1F5F9;--panel:#FFFFFF;--line:#CBD5E1;--text:#0F172A;--mute:#475569;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0F172A;--panel:#18181B;--line:#334155;--text:#F8FAFC;--mute:#94A3B8}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.inp{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;font-size:.95rem}
+.inp:focus{outline:2px solid var(--red);outline-offset:0}
+.btn{background:var(--red);color:#fff;font-weight:700;border-radius:8px;padding:.7rem 1.2rem;transition:all .2s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--text)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.85rem;cursor:pointer;transition:all .2s;color:var(--text);background:transparent}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.mute{color:var(--mute)}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState} = React;
+const SAMPLE_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E8F0"/><stop offset="1" stop-color="#94A3B8"/></linearGradient><radialGradient id="g"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/></radialGradient></defs><rect width="400" height="260" fill="url(#g)"/><path d="M14 130 Q14 84 66 78 L334 78 Q386 84 386 130 L386 214 Q386 236 364 236 L36 236 Q14 236 14 214Z" fill="url(#p)"/><path d="M14 130 Q14 84 66 78 L334 78 Q386 84 386 130 L386 150 L14 150Z" fill="#fff" opacity=".35"/><rect x="110" y="158" width="180" height="54" rx="12" fill="#0B1220"/><g stroke="#334155" stroke-width="3"><path d="M122 172H278M122 185H278M122 198H278"/></g><circle cx="60" cy="190" r="22" fill="#1F2937" stroke="#64748B" stroke-width="3"/><circle cx="340" cy="190" r="22" fill="#1F2937" stroke="#64748B" stroke-width="3"/><path d="M30 112 Q40 96 70 94 L110 94 L100 112Z M370 112 Q360 96 330 94 L290 94 L300 112Z" fill="#F8FAFC" opacity=".8"/><g fill="none" stroke-linecap="round"><path d="M26 150 L54 162 L40 176 L76 190 L60 206" stroke="#7F1D1D" stroke-width="5"/><path d="M22 166 L70 172 M30 196 L84 204" stroke="#111827" stroke-width="3"/><path d="M34 158 L62 170 L50 182" stroke="#FCA5A5" stroke-width="2"/><path d="M310 118 L324 148 L318 176" stroke="#111827" stroke-width="2.5"/></g><circle cx="58" cy="182" r="46" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="8 6"/><path d="M84 146 L132 62" stroke="#DC2626" stroke-width="3"/><rect x="110" y="28" width="230" height="36" rx="8" fill="#DC2626"/><text x="225" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#fff">DAMAGE: BUMPER SCUFF + CRACK</text><text x="386" y="252" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#94A3B8">SAMPLE PHOTO</text></svg>';
+const SAMPLE="data:image/svg+xml;utf8,"+encodeURIComponent(SAMPLE_SVG);
+const IMG={
+  hero:"https://images.unsplash.com/photo-1632548260498-b7246fa466ea?auto=format&fit=crop&w=1400&q=80",
+  sample:"https://images.unsplash.com/photo-1786552905796-b89401325068?auto=format&fit=crop&w=1000&q=80",
+  tesla:"https://images.unsplash.com/photo-1635770311293-b09d08a522fc?auto=format&fit=crop&w=1000&q=80",
+  bmw:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80",
+  polish:"https://images.unsplash.com/photo-1712883693246-548d23805011?auto=format&fit=crop&w=1000&q=80",
+  body:"https://images.unsplash.com/photo-1632548260498-b7246fa466ea?auto=format&fit=crop&w=1000&q=80"
+};
+const PHONE="(512) 962-8337", TEL="tel:+15129628337", SMS="sms:+15129628337";
+
+function Car({c,dmg,clean}){
+  const has=k=>dmg&&dmg.includes(k);
+  const ring={fill:"none",stroke:"#DC2626",strokeWidth:2.5,strokeDasharray:"5 4"};
+  return <g>
+    <ellipse cx="203" cy="180" rx="185" ry="8" fill="#000" opacity=".35"/>
+    <path d="M40 150 L40 122 Q42 108 70 104 L120 98 L150 70 Q160 62 180 62 L250 62 Q270 62 285 78 L310 100 L350 106 Q366 110 366 128 L366 150Z" fill={c}/>
+    <path d="M155 98 L172 72 L215 72 L215 98Z M225 72 L252 72 Q262 72 270 82 L284 98 L225 98Z" fill="#0B1220" opacity=".85"/>
+    <path d="M220 98 V150" stroke="#000" strokeOpacity=".35"/>
+    <path d="M52 114 L340 108" stroke="#fff" strokeOpacity={clean?.75:.25} strokeWidth="3"/>
+    <rect x="340" y="114" width="20" height="8" rx="3" fill="#FDE68A"/><rect x="42" y="114" width="14" height="8" rx="3" fill="#B91C1C"/>
+    {[105,300].map(x=><g key={x}><circle cx={x} cy="152" r="27" fill="#111"/><circle cx={x} cy="152" r="14" fill="#9CA3AF"/><circle cx={x} cy="152" r="4" fill="#374151"/></g>)}
+    {clean&&<path d="M70 128 Q200 120 340 128" stroke="#fff" strokeOpacity=".35" strokeWidth="6" fill="none" strokeLinecap="round"/>}
+    {has("bumper-front")&&<g><g stroke="#FCA5A5" strokeWidth="2.5" fill="none" strokeLinecap="round"><path d="M338 124 L352 132 L344 140 L362 146"/><path d="M334 136 L350 140"/></g><circle cx="350" cy="134" r="22" {...ring}/></g>}
+    {has("bumper-rear")&&<g><g stroke="#FCA5A5" strokeWidth="2.5" fill="none" strokeLinecap="round"><path d="M44 124 L58 132 L50 140 L68 146"/><path d="M42 136 L56 140"/></g><circle cx="56" cy="134" r="22" {...ring}/></g>}
+    {has("dent")&&<ellipse cx="58" cy="132" rx="15" ry="9" fill="#000" opacity=".4"/>}
+    {has("door")&&<g><g stroke="#F8FAFC" strokeWidth="2" strokeLinecap="round"><path d="M158 112 L212 124"/><path d="M156 122 L214 136"/><path d="M160 130 L210 142"/></g><circle cx="186" cy="128" r="34" {...ring}/></g>}
+  </g>;
+}
+function BA({art,label,className=""}){
+  const id=React.useId().replace(/:/g,"");
+  const [dmg,c]=art;
+  return <div className={className+" relative overflow-hidden"} style={{background:"#0F172A"}} role="img" aria-label={label+", before and after"}>
+    <svg viewBox="0 0 400 220" className="w-full block">
+      <defs><clipPath id={"l"+id}><rect width="200" height="220"/></clipPath><clipPath id={"r"+id}><rect x="200" width="200" height="220"/></clipPath><linearGradient id={"g"+id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1E293B"/><stop offset="1" stopColor="#0F172A"/></linearGradient></defs>
+      <rect width="400" height="220" fill={"url(#g"+id+")"}/><rect y="176" width="400" height="44" fill="#020617" opacity=".6"/>
+      <g clipPath={"url(#l"+id+")"}><Car c={c} dmg={dmg}/></g>
+      <g clipPath={"url(#r"+id+")"}><Car c={c} clean/></g>
+      <line x1="200" x2="200" y1="0" y2="220" stroke="#fff" strokeWidth="2"/>
+      <rect x="8" y="8" width="56" height="20" rx="4" fill="#DC2626"/><text x="36" y="22" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">BEFORE</text>
+      <rect x="336" y="8" width="56" height="20" rx="4" fill="#16A34A"/><text x="364" y="22" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">AFTER</text>
+    </svg></div>;
+}
+function HeroArt(){
+  return <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
+    <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0F172A"/><stop offset="1" stopColor="#7F1D1D"/></linearGradient></defs>
+    <rect width="800" height="400" fill="url(#hg)"/>
+    <polygon points="230,170 470,110 470,250" fill="#fff" opacity=".1"/>
+    {Array.from({length:30}).map((_,i)=><circle key={i} cx={300+(i*37)%170} cy={150+((i*53)%90)} r={1.5+(i%3)} fill="#fff" opacity=".3"/>)}
+    <rect x="150" y="150" width="90" height="36" rx="8" fill="#334155"/><rect x="120" y="158" width="40" height="12" rx="4" fill="#94A3B8"/>
+    <g transform="translate(380 110) scale(1.05)"><Car c="#DC2626" clean/></g>
+  </svg>;
+}
+function ShowImg({src,alt,fallback}){
+  const [bad,setBad]=useState(false);
+  if(bad) return fallback;
+  return <img src={src} alt={alt} loading="lazy" className="w-full aspect-[400/220] object-cover" onError={()=>setBad(true)}/>;
+}
+function HeroImg(){
+  const [bad,setBad]=useState(false);
+  return <div className="absolute inset-0 opacity-40">{bad?<HeroArt/>:<img src={IMG.hero} alt="" className="w-full h-full object-cover" onError={()=>setBad(true)}/>}</div>;
+}
+function Img({src,alt,className=""}){
+  const [bad,setBad]=useState(false);
+  if(src) return <img src={bad?SAMPLE:src} alt={alt} className={className+" object-cover"} onError={()=>setBad(true)}/>;
+  return <div role="img" aria-label={alt} className={className+" flex items-center justify-center overflow-hidden"} style={{background:"var(--bg)",border:"1px solid var(--line)"}}><svg viewBox="20 40 360 160" className="w-full"><Car c="#475569"/></svg></div>;
+}
+function ImgOld({src,alt,className="",label}){
+  const [bad,setBad]=useState(false);
+  if(bad||!src) return <div role="img" aria-label={alt} className={className+" flex items-end p-3"} style={{background:"linear-gradient(135deg,#0F172A,#334155 55%,#DC2626)"}}><span className="text-xs font-semibold text-white/90">{label||alt}</span></div>;
+  return <img src={src} alt={alt} className={className+" object-cover"} onError={()=>setBad(true)}/>;
+}
+
+const SERVICES=[
+ ["Bumper Repair & Refinishing","Cracks, scuffs, puncture holes, color-matched paint."],
+ ["Scratch & Scuff Removal","Keyed doors, deep scratches, clear coat repair."],
+ ["Mobile Dent & Fender Repair","Dents, panel and door repairs without panel replacement."],
+ ["Minor Collision Repair","On-site straightening, blending and restoration."],
+ ["Headlight Restoration","Foggy or yellowed headlights made clear again."],
+ ["Fleet & Dealership Lot Service","On-site touch-ups for dealerships and commercial vans."]
+];
+const DAMAGE=["Bumper Repair","Scratch/Paint","Dent/Panel","Headlights","Fleet/Dealership"];
+const CITIES={"Austin":"Same day","South Austin":"Same day","Tarrytown":"Same day","Westlake Hills":"Same day","Barton Creek":"Same day","Pflugerville":"Same day","Round Rock":"Same day","Lakeway":"Same / next day","Buda":"Same / next day","Kyle":"Same / next day","San Marcos":"Next day","Dripping Springs":"Next day","Driftwood":"Next day","Canyon Lake":"Next day","New Braunfels":"Next day","Bastrop":"Next day","Blanco":"Scheduled","San Antonio":"Next day / scheduled"};
+const JOBS=[
+ {t:"Tesla Front Bumper Scratches & Dent",c:"Downtown Austin & Pflugerville",time:"Same day",f:"Tesla",photo:IMG.tesla,art:[["bumper-front"],"#E5E7EB"]},
+ {t:"BMW Front Bumper, Color-Matched Refinish",c:"Austin, TX",time:"3 hours",f:"BMW",photo:IMG.bmw,art:[["bumper-front"],"#1D4ED8"]},
+ {t:"Lexus Rear Bumper Dent Repair",c:"San Antonio, TX",time:"3 hours",f:"Lexus",photo:IMG.body,art:[["bumper-rear","dent"],"#94A3B8"]},
+ {t:"Subaru Rear Bumper Hit-and-Run",c:"Austin, TX",time:"Same day",f:"Subaru",photo:IMG.sample,art:[["bumper-rear"],"#1E3A8A"]},
+ {t:"Black Jeep Grand Cherokee Scratch Repair",c:"South Austin, TX",time:"3 hours",f:"Jeep",photo:IMG.polish,art:[["door"],"#1F2937"]},
+ {t:"“Ex-Girlfriend Special” Keyed Door, Full Paint Blend",c:"Central Austin, TX",time:"Same day",f:"Scratch",photo:IMG.hero,art:[["door"],"#B91C1C"]}
+];
+const SEED=[
+ {id:1,name:"Marcus T.",phone:"(512) 555-0142",vehicle:"2022 Tesla Model 3",type:"Bumper Repair",city:"Pflugerville",when:"Sat, 9am–12pm",photo:null,status:"New Quote Needed"},
+ {id:2,name:"Dale R.",phone:"(512) 555-0177",vehicle:"2021 Ford F-150",type:"Dent/Panel",city:"Buda",when:"Mon, 1pm–4pm",photo:null,status:"New Quote Needed"},
+ {id:3,name:"Priya S.",phone:"(512) 555-0109",vehicle:"2020 BMW X5",type:"Scratch/Paint",city:"Westlake Hills",when:"Tue, 8am–11am",photo:null,status:"New Quote Needed"}
+];
+
+function Quote({onSubmit}){
+  const [step,setStep]=useState(1),[done,setDone]=useState(false);
+  const [f,setF]=useState({type:"Bumper Repair",vehicle:"",photo:null,city:"",when:"",name:"",phone:""});
+  const set=(k,v)=>setF(p=>({...p,[k]:v}));
+  const rd=x=>{const r=new FileReader();r.onload=()=>set("photo",r.result);r.readAsDataURL(x);};
+  const file=e=>{const x=e.target.files&&e.target.files[0]; if(x) rd(x);};
+  const drop=e=>{e.preventDefault();const x=e.dataTransfer.files[0]; if(x&&x.type.startsWith("image/")) rd(x);};
+  const ok=step===1?f.vehicle.trim():step===3?(f.city&&f.when&&f.name&&f.phone):true;
+  const send=()=>{onSubmit({...f,id:Date.now(),status:"New Quote Needed"});setDone(true);};
+  if(done) return <div className="panel p-6 fade text-center" id="quote"><div className="text-2xl font-extrabold">Request sent to Roman’s phone.</div><p className="mute mt-2">Expect your quote via SMS shortly. Switch to “Roman’s Dispatch Admin” above to see it land live.</p><button className="btn alt mt-4" onClick={()=>{setDone(false);setStep(1);setF({type:"Bumper Repair",vehicle:"",photo:null,city:"",when:"",name:"",phone:""});}}>Submit another</button></div>;
+  return <div className="panel p-5 fade" id="quote">
+    <div className="flex items-center justify-between mb-4"><h2 className="font-extrabold text-lg">Instant mobile quote</h2><span className="mute text-sm">Step {step} of 3</span></div>
+    <div className="h-1 rounded bg-[var(--line)] mb-5"><div className="h-1 rounded bg-[var(--red)] transition-all" style={{width:step*33.3+"%"}}/></div>
+    {step===1&&<div className="space-y-4 fade">
+      <div><label className="text-sm font-semibold">Damage type</label><div className="flex flex-wrap gap-2 mt-2">{DAMAGE.map(d=><button key={d} className={"chip "+(f.type===d?"on":"")} onClick={()=>set("type",d)}>{d}</button>)}</div></div>
+      <div><label className="text-sm font-semibold">Year, make, model</label><input className="inp mt-2" placeholder="e.g. 2023 Tesla Model Y" value={f.vehicle} onChange={e=>set("vehicle",e.target.value)}/></div></div>}
+    {step===2&&<div className="space-y-3 fade">
+      <label onDragOver={e=>e.preventDefault()} onDrop={drop} className="block border-2 border-dashed border-[var(--line)] rounded-xl p-4 text-center cursor-pointer hover:border-[var(--red)] transition">
+        {f.photo?<Img src={f.photo} alt="Damage preview" className="w-full max-h-56 rounded-lg"/>:<div className="py-8 mute">Drag a damage photo here, or tap to choose one</div>}
+        <input type="file" accept="image/*" className="hidden" onChange={file}/></label>
+      <button className="btn alt w-full" onClick={()=>set("photo",IMG.sample)}>Use sample damage photo</button>
+      <p className="mute text-xs">Photo is optional but speeds up your quote.</p></div>}
+    {step===3&&<div className="space-y-3 fade">
+      <select className="inp" value={f.city} onChange={e=>set("city",e.target.value)}><option value="">City</option>{Object.keys(CITIES).map(c=><option key={c}>{c}</option>)}</select>
+      <input className="inp" placeholder="Preferred day & time window (e.g. Sat morning)" value={f.when} onChange={e=>set("when",e.target.value)}/>
+      <input className="inp" placeholder="Your name" value={f.name} onChange={e=>set("name",e.target.value)}/>
+      <input className="inp" inputMode="tel" placeholder="Phone number" value={f.phone} onChange={e=>set("phone",e.target.value)}/></div>}
+    <div className="flex gap-2 mt-5">
+      {step>1&&<button className="btn alt" onClick={()=>setStep(step-1)}>Back</button>}
+      {step<3?<button className="btn flex-1 disabled:opacity-40" disabled={!ok} onClick={()=>setStep(step+1)}>Next</button>:<button className="btn flex-1 disabled:opacity-40" disabled={!ok} onClick={send}>Send request to Roman</button>}
+    </div></div>;
+}
+
+function Area(){
+  const [q,setQ]=useState(""),[sel,setSel]=useState(null);
+  const list=Object.keys(CITIES).filter(c=>c.toLowerCase().includes(q.toLowerCase()));
+  return <section id="area" className="max-w-5xl mx-auto px-4 py-12">
+    <h2 className="text-2xl font-extrabold">Service area checker</h2>
+    <p className="mute mt-1">We come to your home, office, or dealership lot across Central Texas.</p>
+    <input className="inp mt-4 max-w-sm" placeholder="Search your city" value={q} onChange={e=>setQ(e.target.value)}/>
+    <div className="flex flex-wrap gap-2 mt-3">{list.map(c=><button key={c} className={"chip "+(sel===c?"on":"")} onClick={()=>setSel(c)}>{c}</button>)}{!list.length&&<span className="mute text-sm">Not listed? Call or text {PHONE}; we may still reach you.</span>}</div>
+    {sel&&<div className="panel p-4 mt-4 fade"><b>{sel}: covered.</b> <span className="mute">Typical response: {CITIES[sel]}. Most repairs finish in about 3 hours at your location.</span></div>}
+    <div className="panel p-4 mt-4 border-l-4" style={{borderLeftColor:"var(--amb)"}}><b>Dealerships & fleets.</b> <span className="mute">We service local dealerships (including Covert Ford and Covert Ford Hutto) and commercial fleets with on-site touch-ups.</span></div>
+  </section>;
+}
+
+function Showcase(){
+  const [flt,setF]=useState("All");
+  const tags=["All","Tesla","BMW","Lexus","Subaru","Jeep","Scratch"];
+  return <section id="work" className="max-w-5xl mx-auto px-4 py-12">
+    <h2 className="text-2xl font-extrabold">Recent work</h2>
+    <div className="flex flex-wrap gap-2 mt-4">{tags.map(t=><button key={t} className={"chip "+(flt===t?"on":"")} onClick={()=>setF(t)}>{t}</button>)}</div>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+      {JOBS.filter(j=>flt==="All"||j.f===flt).map(j=><div key={j.t} className="panel overflow-hidden fade">
+        <ShowImg src={j.photo} alt={j.t} fallback={<BA art={j.art} label={j.t} className="w-full"/>}/>
+        <div className="p-4"><div className="font-bold">{j.t}</div><div className="mute text-sm mt-1">{j.c}</div>
+        <span className="inline-block mt-3 text-xs font-bold px-2 py-1 rounded" style={{background:"var(--amb)",color:"#fff"}}>Completed in {j.time} at customer’s driveway</span></div></div>)}
+    </div>
+    <div className="grid md:grid-cols-2 gap-4 mt-10">
+      <blockquote className="panel p-5"><p>“I recommend this wonderful service business for their professionalism, prompt and friendly manner. You will not be disappointed in the craftsmanship and fairness of the service. Thank you very much for working with us Roman!”</p><footer className="mute text-sm mt-3">John Hill, Google</footer></blockquote>
+      <blockquote className="panel p-5"><p>“I needed bumper repair for my Subaru from a hit and run awhile back. They were very responsive and delivered great service at a very good price. I have not used a mobile paint and body service before and it worked out great.”</p><footer className="mute text-sm mt-3">Verified Yelp customer</footer></blockquote>
+    </div></section>;
+}
+
+function Customer({onSubmit}){
+  return <div>
+    <header className="relative overflow-hidden">
+      <HeroImg/>
+      <div className="relative max-w-5xl mx-auto px-4 py-12 grid lg:grid-cols-2 gap-8 items-start">
+        <div>
+          <div className="inline-block text-xs font-bold tracking-widest px-2 py-1 rounded mb-4" style={{background:"var(--red)",color:"#fff"}}>USMC VETERAN-OWNED · LOCAL FAMILY-OWNED</div>
+          <h1 className="text-4xl sm:text-5xl font-black leading-tight">Independence Autobody. We bring the body shop to you.</h1>
+          <p className="mute mt-4 text-lg">100% mobile auto body and paint repair across Central Texas. At your home, office, or dealership lot. No shop wait times, no rental car. Most repairs done in about 3 hours, same or next day.</p>
+          <div className="flex flex-wrap gap-3 mt-6"><a className="btn" href={TEL}>Call {PHONE}</a><a className="btn alt" href={SMS}>Text Roman</a></div>
+          <p className="mute text-sm mt-4">Roman, Lead Tech · independenceautobodytx@gmail.com</p>
+        </div>
+        <Quote onSubmit={onSubmit}/>
+      </div>
+    </header>
+    <section className="max-w-5xl mx-auto px-4 py-12">
+      <h2 className="text-2xl font-extrabold">What we fix</h2>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">{SERVICES.map(([a,b],i)=><div key={a} className="panel p-4"><div className="text-xs font-bold" style={{color:"var(--amb)"}}>0{i+1}</div><div className="font-bold mt-1">{a}</div><div className="mute text-sm mt-1">{b}</div></div>)}</div>
+    </section>
+    <Area/><Showcase/>
+    <footer className="border-t border-[var(--line)] mt-8 py-8 text-center mute text-sm">© Independence Autobody LLC · Serving Austin, San Antonio and Central Texas · {PHONE}</footer>
+  </div>;
+}
+
+function Admin({jobs,setJobs}){
+  const [est,setEst]=useState({}),[sms,setSms]=useState({});
+  const upd=(id,p)=>setJobs(js=>js.map(j=>j.id===id?{...j,...p}:j));
+  const quote=j=>{const v=(est[j.id]||"").trim(); if(!v) return;
+    upd(j.id,{status:"Scheduled",est:v});
+    setSms(s=>({...s,[j.id]:`Hi ${j.name.split(" ")[0]}, it’s Roman at Independence Autobody. Your ${j.vehicle} ${j.type.toLowerCase()} repair is ${v.startsWith("$")?v:"$"+v}. I’ll be at your location in ${j.city} ${j.when}. Reply YES to confirm.`}));};
+  const col={"New Quote Needed":"var(--red)","Quote Sent":"var(--amb)","Scheduled":"#16A34A"};
+  return <div className="max-w-5xl mx-auto px-4 py-8">
+    <h1 className="text-2xl font-extrabold">Roman’s Dispatch</h1>
+    <p className="mute mt-1">Wake up to organized, ready-to-quote jobs instead of messy texts. {jobs.filter(j=>j.status==="New Quote Needed").length} need a quote.</p>
+    <div className="grid md:grid-cols-2 gap-4 mt-6">
+      {jobs.slice().reverse().map(j=><div key={j.id} className="panel p-4 fade">
+        <div className="flex gap-3">
+          <Img src={j.photo} alt={j.photo?"Damage photo":"No photo uploaded"} className="w-20 h-20 rounded-lg shrink-0"/>
+          <div className="min-w-0 flex-1">
+            <div className="flex justify-between gap-2"><b>{j.name}</b><span className="text-xs font-bold px-2 py-1 rounded whitespace-nowrap" style={{background:col[j.status],color:"#fff"}}>{j.status}</span></div>
+            <div className="text-sm mute">{j.phone}</div>
+            <div className="text-sm mt-1">{j.vehicle} · {j.type}</div>
+            <div className="text-sm mute">{j.city} · {j.when}</div>
+          </div></div>
+        {j.status==="New Quote Needed"&&<div className="flex gap-2 mt-3"><input className="inp" placeholder="Estimate, e.g. $325" value={est[j.id]||""} onChange={e=>setEst(s=>({...s,[j.id]:e.target.value}))}/><button className="btn text-sm whitespace-nowrap" onClick={()=>quote(j)}>Send SMS quote & confirm slot</button></div>}
+        {sms[j.id]&&<div className="mt-3 rounded-xl p-3 text-sm fade" style={{background:"var(--bg)",border:"1px solid var(--line)"}}><div className="mute text-xs mb-1">SMS sent to {j.phone}</div>{sms[j.id]}</div>}
+      </div>)}
+    </div></div>;
+}
+
+function App(){
+  const [mode,setMode]=useState("customer"),[jobs,setJobs]=useState(SEED);
+  const add=j=>setJobs(js=>[...js,j]);
+  return <div>
+    <div className="sticky z-20 border-b border-[var(--line)]" style={{top:"env(safe-area-inset-top,0px)",background:"var(--panel)"}}>
+      <div className="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <a href={TEL} className="font-bold text-sm">Call/Text {PHONE}</a>
+        <div className="flex rounded-lg overflow-hidden border border-[var(--line)] text-xs font-bold">
+          <button className="px-3 py-2" style={mode==="customer"?{background:"var(--red)",color:"#fff"}:{color:"var(--text)"}} onClick={()=>setMode("customer")}>Customer Site</button>
+          <button className="px-3 py-2" style={mode==="admin"?{background:"var(--red)",color:"#fff"}:{color:"var(--text)"}} onClick={()=>setMode("admin")}>Roman’s Dispatch Admin (Live Demo){jobs.length>3?" · "+(jobs.length-3)+" new":""}</button>
+        </div></div></div>
+    {mode==="customer"?<Customer onSubmit={add}/>:<Admin jobs={jobs} setJobs={setJobs}/>}
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
